@@ -1,19 +1,25 @@
 import json
 from typing import Any
 
+from .car_jokes import build_car_joke_instructions, get_car_joke_context
 
 OLD_JSON_SCHEMA_EXAMPLE = {
     "title": "",
+    "make": "",
+    "model": "",
     "fuel": "",
     "transmission": "",
     "short_accent": "",
     "strong_highlights": [],
     "facebook_post": "",
+    "joke": "",
 }
 
 
 def build_legacy_openai_prompt(car_context: dict[str, Any], final_price: str, mileage: str) -> str:
     schema = json.dumps(OLD_JSON_SCHEMA_EXAMPLE, ensure_ascii=False, indent=2)
+    joke_context = car_context.get("joke_context") or get_car_joke_context()
+    joke_instructions = build_car_joke_instructions(joke_context)
     return f"""
 От текста на Encar обява извлечи данни и създай Facebook пост за внос на автомобил.
 
@@ -56,9 +62,14 @@ JSON формат:
 - Ако не си сигурен за екстрата, не я включвай.
 - transmission ако не е ясно, остави празно.
 - title трябва да е пълно и продаваемо име, например Mercedes-AMG GLE53 4MATIC+ Coupe.
+- make и model да са точните марка и модел от обявата; остави ги празни, ако не са ясни.
 - short_accent да е 3 кратки акцента, разделени с |.
 - strong_highlights да са 6 до 8 силни характеристики.
 - facebook_post да използва най-силните 6 highlights.
+- joke да е отделна кратка закачка, която не се включва във facebook_post.
+
+ИНСТРУКЦИИ ЗА joke:
+{joke_instructions}
 
 НЕ включвай като highlights:
 - климатик
@@ -96,6 +107,8 @@ JSON формат:
 
 def apply_legacy_fallbacks_and_filters(data: dict[str, Any]) -> dict[str, Any]:
     title = (data.get("title") or "").strip()
+    make = (data.get("make") or "").strip()
+    model = (data.get("model") or "").strip()
     fuel = (data.get("fuel") or "").strip()
     transmission = (data.get("transmission") or "").strip()
     short_accent = (data.get("short_accent") or "").strip()
@@ -148,6 +161,8 @@ def apply_legacy_fallbacks_and_filters(data: dict[str, Any]) -> dict[str, Any]:
             filtered.append(item_clean)
 
     data["title"] = title
+    data["make"] = make
+    data["model"] = model
     data["fuel"] = fuel.capitalize()
     data["transmission"] = transmission
     data["short_accent"] = short_accent
