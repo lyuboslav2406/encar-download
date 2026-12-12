@@ -810,7 +810,10 @@
           </div>
 
           <div style="margin-bottom: 18px;">
-            <div class="field-label">Facebook post</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <div class="field-label" style="margin:0;">Facebook post</div>
+              <button id="viberInviteToggle" onclick="toggleViberInvite()" type="button" aria-pressed="true" style="padding:8px 12px; font-size:0.85rem;">Премахни Viber поканата</button>
+            </div>
             <textarea id="facebookPost"></textarea>
           </div>
 
@@ -922,10 +925,43 @@
     let galleryRequestToken = 0;
     const MAX_ACTIVE_JOBS = 7;
     let activeMode = 'post';
+    const VIBER_INVITATION_TEXT = '📲 Присъединете се към нашата Viber група за още ексклузивни оферти:\n👉 https://shorturl.at/11MsM';
+    let directIncludeViberInvitation = true;
 
     function getActiveJob() {
       if (!currentJobId) return null;
       return currentBatchJobs[currentJobId] || null;
+    }
+
+    function applyViberInvitation(postText, includeInvitation) {
+      const postWithoutInvitation = String(postText || '')
+        .split(VIBER_INVITATION_TEXT)
+        .join('')
+        .replace(/\n{3,}/g, '\n\n')
+        .trimEnd();
+      if (!includeInvitation || !postWithoutInvitation) return postWithoutInvitation;
+      return `${postWithoutInvitation}\n${VIBER_INVITATION_TEXT}`;
+    }
+
+    function updateViberInvitationToggle(includeInvitation) {
+      const button = document.getElementById('viberInviteToggle');
+      button.textContent = includeInvitation ? 'Премахни Viber поканата' : 'Добави Viber поканата';
+      button.setAttribute('aria-pressed', String(includeInvitation));
+    }
+
+    function toggleViberInvite() {
+      const activeJob = getActiveJob();
+      const includeInvitation = activeJob
+        ? activeJob.includeViberInvitation !== false
+        : directIncludeViberInvitation;
+      const nextIncludeInvitation = !includeInvitation;
+      if (activeJob) activeJob.includeViberInvitation = nextIncludeInvitation;
+      else directIncludeViberInvitation = nextIncludeInvitation;
+
+      const facebookPost = document.getElementById('facebookPost');
+      facebookPost.value = applyViberInvitation(facebookPost.value, nextIncludeInvitation);
+      updateViberInvitationToggle(nextIncludeInvitation);
+      saveCurrentJobDraft();
     }
 
     function saveCurrentJobDraft() {
@@ -981,7 +1017,11 @@
         document.getElementById("sharedUrlInput").value = url;
 
         document.getElementById("priceSummary").textContent = data.price_summary;
-        document.getElementById("facebookPost").value = data.facebook_post;
+        document.getElementById("facebookPost").value = applyViberInvitation(
+          data.facebook_post,
+          directIncludeViberInvitation,
+        );
+        updateViberInvitationToggle(directIncludeViberInvitation);
         renderCarJoke(data);
         latestZipUrl = data.zip_url;
         latestPhotosUrl = window.location.origin + data.photos_url;
@@ -1275,6 +1315,8 @@
         currentJobId = null;
         document.getElementById('result').classList.add('hidden');
         document.getElementById('facebookPost').value = '';
+        directIncludeViberInvitation = true;
+        updateViberInvitationToggle(true);
         document.getElementById('priceSummary').textContent = '';
         document.getElementById('imageGallery').innerHTML = '';
         renderCarJoke({});
@@ -1351,7 +1393,12 @@
 
       document.getElementById('priceSummary').textContent = result.price_summary || '';
       const facebookPost = document.getElementById('facebookPost');
-      facebookPost.value = job.editorText || result.facebook_post || '';
+      job.includeViberInvitation = job.includeViberInvitation !== false;
+      facebookPost.value = applyViberInvitation(
+        job.editorText || result.facebook_post || '',
+        job.includeViberInvitation,
+      );
+      updateViberInvitationToggle(job.includeViberInvitation);
       facebookPost.oninput = saveCurrentJobDraft;
       document.getElementById('publishStatus').textContent = result.generation_error || '';
       renderCarJoke(result);
