@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StreamLine Auto - Encar Generator</title>
+  <title data-i18n="pageTitle">StreamLine Auto - Encar Generator</title>
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -93,7 +93,16 @@
       margin-bottom: 30px;
     }
 
-    .theme-control {
+    .header-preferences {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .theme-control,
+    .language-control {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -136,45 +145,11 @@
       border-color: var(--accent);
     }
 
-    .logo {
-      width: 88px;
-      height: 88px;
-      border-radius: 24px;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top left, rgba(214, 28, 28, 0.32), #000 48%);
-      color: #ffffff;
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+    .brand-banner {
+      width: min(760px, 100%);
+      height: auto;
+      border-radius: 16px;
       box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .logo-text {
-      text-transform: uppercase;
-      font-family: Inter, Arial, sans-serif;
-    }
-
-    .eyebrow {
-      margin: 0;
-      color: var(--text-secondary);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-size: 12px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 1.6rem + 1vw, 3rem);
-      letter-spacing: -0.03em;
     }
 
     .subtitle {
@@ -874,49 +849,51 @@
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <div class="logo">
-        <img src="logo.jpg" alt="StreamLine Auto logo" />
-      </div>
-      <p class="eyebrow">StreamLine Auto</p>
-      <h1>Encar Assistant</h1>
-      <p class="subtitle">Internal automation tool for StreamLine Auto.</p>
-      <div class="theme-control" role="group" aria-label="Цветова тема">
-        <button id="themeLightBtn" class="theme-button" type="button" data-theme-preference="light" aria-label="Светла тема" title="Светла тема" aria-pressed="false">☀️</button>
-        <button id="themeDarkBtn" class="theme-button" type="button" data-theme-preference="dark" aria-label="Тъмна тема" title="Тъмна тема" aria-pressed="false">🌙</button>
-        <button id="themeAutoBtn" class="theme-button" type="button" data-theme-preference="auto" aria-label="Автоматична тема" title="Автоматично според часа (07:00–19:00 е светло)" aria-pressed="true">Auto</button>
-        <span id="themeStatus" class="theme-status" aria-live="polite"></span>
+      <img class="brand-banner" src="streamline-auto-banner.jpg" data-i18n-alt="bannerAlt" alt="StreamLine Auto car import banner" />
+      <div class="header-preferences">
+        <div class="theme-control" role="group" data-i18n-aria-label="themeGroupLabel" aria-label="Color theme">
+          <button id="themeLightBtn" class="theme-button" type="button" data-theme-preference="light" data-i18n-aria-label="lightTheme" data-i18n-title="lightTheme" aria-label="Light theme" title="Light theme" aria-pressed="false">☀️</button>
+          <button id="themeDarkBtn" class="theme-button" type="button" data-theme-preference="dark" data-i18n-aria-label="darkTheme" data-i18n-title="darkTheme" aria-label="Dark theme" title="Dark theme" aria-pressed="false">🌙</button>
+          <button id="themeAutoBtn" class="theme-button" type="button" data-theme-preference="auto" data-i18n-aria-label="autoTheme" data-i18n-title="autoThemeTitle" aria-label="Automatic theme" title="Automatic based on local time (light 07:00–19:00)" aria-pressed="true">Auto</button>
+          <span id="themeStatus" class="theme-status" aria-live="polite"></span>
+        </div>
+        <div class="language-control" role="group" data-i18n-aria-label="languageGroupLabel" aria-label="Interface language">
+          <button id="languageBgBtn" class="theme-button" type="button" data-language-preference="bg" data-i18n-aria-label="bulgarianLanguage" data-i18n-title="bulgarianLanguage" aria-label="Bulgarian" title="Bulgarian" aria-pressed="false">БГ</button>
+          <button id="languageEnBtn" class="theme-button" type="button" data-language-preference="en" data-i18n-aria-label="englishLanguage" data-i18n-title="englishLanguage" aria-label="English" title="English" aria-pressed="false">EN</button>
+          <span id="languageStatus" class="theme-status" aria-live="polite"></span>
+        </div>
       </div>
     </header>
 
     <section class="card" id="urlCard">
-      <div class="card-title">🔗 Car listing URL</div>
-      <p class="card-note">Paste an Encar, VinTrade, or StreamLine Auto BG URL once here.</p>
+      <div class="card-title" data-i18n="urlCardTitle">🔗 Car listing URL</div>
+      <p class="card-note" data-i18n="urlCardNote">Paste an Encar, VinTrade, or StreamLine Auto BG URL once here.</p>
 
       <div class="input-group">
-        <label class="field-label" for="sharedUrlInput">Car listing URL</label>
+        <label class="field-label" for="sharedUrlInput" data-i18n="urlInputLabel">Car listing URL</label>
         <div class="url-input-row">
-          <input id="sharedUrlInput" placeholder="Paste a car listing link here..." />
-          <button id="clearUrlBtn" class="secondary-btn" onclick="clearSharedUrlInput()" type="button">Изчисти</button>
-          <button id="pasteUrlBtn" class="secondary-btn" onclick="pasteSharedUrlFromClipboard()" type="button">Постави</button>
+          <input id="sharedUrlInput" data-i18n-placeholder="urlPlaceholder" placeholder="Paste a car listing link here..." />
+          <button id="clearUrlBtn" class="secondary-btn" data-i18n="clear" onclick="clearSharedUrlInput()" type="button">Изчисти</button>
+          <button id="pasteUrlBtn" class="secondary-btn" data-i18n="paste" onclick="pasteSharedUrlFromClipboard()" type="button">Постави</button>
         </div>
       </div>
-      <button id="urlActionBtn" onclick="handleUrlAction()">Add Car</button>
+      <button id="urlActionBtn" data-i18n="addCar" onclick="handleUrlAction()">Add Car</button>
       <p id="urlStatus" class="status-text"></p>
     </section>
 
     <div class="mode-switcher">
-      <button class="mode-button active" id="modePostBtn" onclick="setMode('post')">Facebook Post</button>
-      <button class="mode-button" id="modeReportBtn" onclick="setMode('report')">Car Report</button>
-      <button class="mode-button" id="modeInsuranceBtn" onclick="setMode('insurance')">Insurance History</button>
-      <button class="mode-button" id="modePriceBtn" onclick="setMode('price')">Car Price</button>
-      <button class="mode-button" id="modeDownloadBtn" onclick="setMode('download')">Download Images</button>
+      <button class="mode-button active" id="modePostBtn" data-i18n="modePost" onclick="setMode('post')">Facebook Post</button>
+      <button class="mode-button" id="modeReportBtn" data-i18n="modeReport" onclick="setMode('report')">Car Report</button>
+      <button class="mode-button" id="modeInsuranceBtn" data-i18n="modeInsurance" onclick="setMode('insurance')">Insurance History</button>
+      <button class="mode-button" id="modePriceBtn" data-i18n="modePrice" onclick="setMode('price')">Car Price</button>
+      <button class="mode-button" id="modeDownloadBtn" data-i18n="modeDownload" onclick="setMode('download')">Download Images</button>
     </div>
 
     <main class="content-grid">
       <section class="card" id="postCard">
-        <div class="card-title">🚗 Facebook Post Generator</div>
+        <div class="card-title" data-i18n="postTitle">🚗 Facebook Post Generator</div>
 
-        <p class="card-note">Add up to 7 cars using the URL field above. Each URL starts processing immediately.</p>
+        <p class="card-note" data-i18n="postNote">Add up to 7 cars using the URL field above. Each URL starts processing immediately.</p>
 
         <!-- Job dashboard section (shown after submission) -->
         <div class="batch-jobs-container" id="batchJobsContainer" style="display: none;">
@@ -926,40 +903,40 @@
         <!-- Result editor (shown when a job is opened) -->
         <div id="result" class="result-card hidden">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <div class="card-title" style="margin: 0;">Results</div>
-            <button id="backToJobsBtn" onclick="backToJobsDashboard()" style="padding: 8px 12px; font-size: 0.9rem;">← Back to Jobs</button>
+            <div class="card-title" data-i18n="results" style="margin: 0;">Results</div>
+            <button id="backToJobsBtn" data-i18n="backToJobs" onclick="backToJobsDashboard()" style="padding: 8px 12px; font-size: 0.9rem;">← Back to Jobs</button>
           </div>
 
           <div style="margin-bottom: 18px;">
-            <div class="field-label">Prices</div>
+            <div class="field-label" data-i18n="prices">Prices</div>
             <pre id="priceSummary"></pre>
           </div>
 
           <div style="margin-bottom: 18px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-              <div class="field-label" style="margin:0;">Facebook post</div>
-              <button id="viberInviteToggle" onclick="toggleViberInvite()" type="button" aria-pressed="true" style="padding:8px 12px; font-size:0.85rem;">Премахни Viber поканата</button>
+              <div class="field-label" data-i18n="facebookPost" style="margin:0;">Facebook post</div>
+              <button id="viberInviteToggle" data-i18n="removeViber" onclick="toggleViberInvite()" type="button" aria-pressed="true" style="padding:8px 12px; font-size:0.85rem;">Премахни Viber поканата</button>
             </div>
             <textarea id="facebookPost"></textarea>
           </div>
 
           <div style="margin-top:10px; display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap;">
-            <button id="publishFbBtn" onclick="publishToFacebook()">🚀 Publish to Facebook</button>
-            <button id="scheduleFbBtn" onclick="showScheduleDialog()" style="background: rgba(214, 28, 28, 0.8);">📅 Schedule Post</button>
+            <button id="publishFbBtn" data-i18n="publish" onclick="publishToFacebook()">🚀 Publish to Facebook</button>
+            <button id="scheduleFbBtn" data-i18n="schedulePost" onclick="showScheduleDialog()" style="background: rgba(214, 28, 28, 0.8);">📅 Schedule Post</button>
             <div id="publishStatus" class="status-text"></div>
           </div>
 
           <div style="margin-top:18px; text-align:left;">
-            <div class="field-label">Photos</div>
+            <div class="field-label" data-i18n="photos">Photos</div>
             <div id="imageCounter" class="status-text" style="margin-bottom:6px;">Selected photos: 0 / 0</div>
             <div id="imageGallery" class="image-gallery"></div>
           </div>
 
           <div id="carJokeCard" class="hidden" style="margin-top:18px; padding:16px; text-align:left; border:1px solid var(--border); border-radius:18px; background:var(--surface);">
-            <div class="field-label">😄 Идея за автомобилна шега</div>
+            <div class="field-label" data-i18n="jokeTitle">😄 Идея за автомобилна шега</div>
             <p id="carJokeText" style="margin:0 0 12px; line-height:1.6;"></p>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <button id="copyCarJokeBtn" onclick="copyCarJoke()" type="button">Копирай шегата</button>
+              <button id="copyCarJokeBtn" data-i18n="copyJoke" onclick="copyCarJoke()" type="button">Копирай шегата</button>
               <span id="carJokeStatus" class="status-text" aria-live="polite"></span>
             </div>
           </div>
@@ -967,34 +944,34 @@
       </section>
 
       <section class="card hidden" id="reportCard">
-        <div class="card-title">📋 Car Report</div>
-        <p class="card-note">Uses the same car URL pasted above in Facebook Post. Just click Open Car Report.</p>
-        <button onclick="openCarReport()">Open Car Report</button>
+        <div class="card-title" data-i18n="reportTitle">📋 Car Report</div>
+        <p class="card-note" data-i18n="reportNote">Uses the same car URL pasted above in Facebook Post. Just click Open Car Report.</p>
+        <button data-i18n="openReport" onclick="openCarReport()">Open Car Report</button>
         <p id="reportStatus" class="status-text"></p>
       </section>
 
       <section class="card hidden" id="insuranceCard">
-        <div class="card-title">🛡️ Insurance History</div>
-        <p class="card-note">Uses the same car URL pasted above in Facebook Post. Just click Open Insurance History.</p>
-        <button onclick="openInsuranceHistory()">Open Insurance History</button>
+        <div class="card-title" data-i18n="insuranceTitle">🛡️ Insurance History</div>
+        <p class="card-note" data-i18n="insuranceNote">Uses the same car URL pasted above in Facebook Post. Just click Open Insurance History.</p>
+        <button data-i18n="openInsurance" onclick="openInsuranceHistory()">Open Insurance History</button>
         <p id="insuranceStatus" class="status-text"></p>
       </section>
 
       <section class="card hidden" id="priceCard">
-        <div class="card-title">💰 Car Price</div>
-        <p class="card-note">Uses the same car URL pasted above in Facebook Post. Just click Get Price Summary.</p>
-        <button onclick="getPriceSummary()">Get Price Summary</button>
+        <div class="card-title" data-i18n="priceTitle">💰 Car Price</div>
+        <p class="card-note" data-i18n="priceNote">Uses the same car URL pasted above in Facebook Post. Just click Get Price Summary.</p>
+        <button data-i18n="getPrice" onclick="getPriceSummary()">Get Price Summary</button>
         <p id="priceStatus" class="status-text"></p>
 
         <div id="priceResult" class="result-card hidden">
-          <div class="field-label">Price Summary</div>
+          <div class="field-label" data-i18n="priceSummary">Price Summary</div>
           <pre id="priceSummaryResult"></pre>
         </div>
       </section>
       <section class="card hidden" id="downloadCard">
-        <div class="card-title">📥 Download Images</div>
-        <p class="card-note">Download the ZIP of images generated for the last Facebook Post.</p>
-        <button onclick="downloadImages()">Download Images ZIP</button>
+        <div class="card-title" data-i18n="downloadTitle">📥 Download Images</div>
+        <p class="card-note" data-i18n="downloadNote">Download the ZIP of images generated for the last Facebook Post.</p>
+        <button data-i18n="downloadZip" onclick="downloadImages()">Download Images ZIP</button>
         <p id="downloadStatus" class="status-text"></p>
       </section>
     </main>
@@ -1002,22 +979,22 @@
     <!-- iPhone setup removed -->
 
     <footer class="footer">
-      StreamLine Auto Internal Tool<br />
+      <span data-i18n="footer">StreamLine Auto Internal Tool</span><br />
       Version 1.0
     </footer>
 
     <!-- Schedule Post Modal -->
     <div id="scheduleModal" class="modal-overlay">
       <div class="modal-content">
-        <div class="modal-title">Schedule Facebook Post</div>
+        <div class="modal-title" data-i18n="scheduleTitle">Schedule Facebook Post</div>
         <div class="modal-field">
-          <label class="modal-label" for="scheduleDateInput">Schedule for (local date & time)</label>
+          <label class="modal-label" data-i18n="scheduleFor" for="scheduleDateInput">Schedule for (local date & time)</label>
           <input id="scheduleDateInput" type="datetime-local" class="modal-input" />
         </div>
         <div id="scheduleError" class="modal-error"></div>
         <div class="modal-buttons">
-          <button class="secondary-btn" onclick="closeScheduleDialog()">Cancel</button>
-          <button id="scheduleConfirmBtn" onclick="schedulePost()">Schedule</button>
+          <button class="secondary-btn" data-i18n="cancel" onclick="closeScheduleDialog()">Cancel</button>
+          <button id="scheduleConfirmBtn" data-i18n="schedule" onclick="schedulePost()">Schedule</button>
         </div>
       </div>
     </div>
@@ -1027,6 +1004,258 @@
     let latestPhotosUrl = "";
     let latestZipUrl = "";
     let sharedUrl = "";
+    let currentLanguage = 'en';
+    const LANGUAGE_PREFERENCE_STORAGE_KEY = 'encarExtractorLanguage';
+    const UI_TRANSLATIONS = {
+      en: {
+        pageTitle: 'StreamLine Auto - Encar Generator',
+        bannerAlt: 'StreamLine Auto car import banner',
+        themeGroupLabel: 'Color theme',
+        lightTheme: 'Light theme',
+        darkTheme: 'Dark theme',
+        autoTheme: 'Automatic theme',
+        autoThemeTitle: 'Automatic based on local time (light 07:00–19:00)',
+        languageGroupLabel: 'Interface language',
+        bulgarianLanguage: 'Bulgarian',
+        englishLanguage: 'English',
+        themeSessionOnly: 'The theme will only be used until you close this page.',
+        languageSessionOnly: 'The language will only be used until you close this page.',
+        urlCardTitle: '🔗 Car listing URL',
+        urlCardNote: 'Paste an Encar, VinTrade, or StreamLine Auto BG URL once here.',
+        urlInputLabel: 'Car listing URL',
+        urlPlaceholder: 'Paste a car listing link here...',
+        clear: 'Clear',
+        paste: 'Paste',
+        addCar: 'Add Car',
+        setUrl: 'Set URL',
+        modePost: 'Facebook Post',
+        modeReport: 'Car Report',
+        modeInsurance: 'Insurance History',
+        modePrice: 'Car Price',
+        modeDownload: 'Download Images',
+        postTitle: '🚗 Facebook Post Generator',
+        postNote: 'Add up to 7 cars using the URL field above. Each URL starts processing immediately.',
+        results: 'Results',
+        backToJobs: '← Back to Jobs',
+        prices: 'Prices',
+        facebookPost: 'Facebook post',
+        removeViber: 'Remove Viber invitation',
+        addViber: 'Add Viber invitation',
+        publish: '🚀 Publish to Facebook',
+        schedulePost: '📅 Schedule Post',
+        photos: 'Photos',
+        selectedPhotos: 'Selected photos: {selected} / {total}',
+        jokeTitle: '😄 Car joke idea',
+        copyJoke: 'Copy joke',
+        reportTitle: '📋 Car Report',
+        reportNote: 'Uses the same car URL pasted above in Facebook Post. Just click Open Car Report.',
+        openReport: 'Open Car Report',
+        insuranceTitle: '🛡️ Insurance History',
+        insuranceNote: 'Uses the same car URL pasted above in Facebook Post. Just click Open Insurance History.',
+        openInsurance: 'Open Insurance History',
+        priceTitle: '💰 Car Price',
+        priceNote: 'Uses the same car URL pasted above in Facebook Post. Just click Get Price Summary.',
+        getPrice: 'Get Price Summary',
+        priceSummary: 'Price Summary',
+        downloadTitle: '📥 Download Images',
+        downloadNote: 'Download the ZIP of images generated for the last Facebook Post.',
+        downloadZip: 'Download Images ZIP',
+        footer: 'StreamLine Auto Internal Tool',
+        scheduleTitle: 'Schedule Facebook Post',
+        scheduleFor: 'Schedule for (local date & time)',
+        cancel: 'Cancel',
+        schedule: 'Schedule',
+        clipboardEmpty: 'The clipboard is empty.',
+        clipboardError: 'Paste failed. Allow clipboard access or use Ctrl+V.',
+        urlRequired: 'Please enter an Encar, VinTrade, or StreamLine Auto BG URL.',
+        maxCars: 'You can have up to {limit} active cars.',
+        errorPrefix: 'Error: ',
+        donePhotosDownloaded: 'Done. Photos downloaded: {count}',
+        photosDownloaded: 'Photos downloaded: {count}',
+        generationError: 'Description generation note: {message}',
+        jobError: 'Processing error: {message}',
+        jokeError: 'Joke generation note: {message}',
+        loadingEncar: 'Loading data from Encar...',
+        processingVehicle: 'Processing vehicle information...',
+        calculatingPrice: 'Calculating final price...',
+        generatingDescription: 'Generating Facebook description...',
+        preparingImages: 'Preparing images...',
+        queued: 'Queued',
+        processing: 'Processing...',
+        ready: 'Ready',
+        failed: 'Failed',
+        open: 'Open',
+        remove: 'Remove',
+        vehicleQueued: 'Vehicle {number} — Queued',
+        vehicleProcessing: 'Vehicle {number} — Processing',
+        vehicleReady: 'Vehicle {number} — Ready',
+        vehicleFailed: 'Vehicle {number} — Failed',
+        jokeCopied: 'Joke copied.',
+        copyFailed: 'Could not copy the joke.',
+        completedJobRequired: 'Open a completed car job first.',
+        publishing: 'Publishing...',
+        uploadingPhotos: 'Uploading selected photos...',
+        creatingPost: 'Creating Facebook post...',
+        published: 'Published successfully',
+        openFacebookPost: 'Open Facebook Post',
+        publishError: 'Publish error: {message}',
+        imagesJobRequired: 'Open a completed car job first to prepare the images.',
+        urlMissing: 'Please paste an Encar link first.',
+        urlSet: 'URL set. Use the desired mode.',
+        reportUrlMissing: 'Please paste an Encar link for Car Report first.',
+        openingReport: 'Opening Car Report...',
+        carIdReport: 'Car ID: {carid} | {url}',
+        reportError: 'Error: {message}',
+        insuranceUrlMissing: 'Please paste an Encar link for Insurance History first.',
+        openingInsurance: 'Opening Insurance History...',
+        carIdInsurance: 'Car ID: {carid} | {url}',
+        insuranceError: 'Error: {message}',
+        priceUrlMissing: 'Please paste an Encar link for Car Price first.',
+        loadingPrice: 'Loading price summary...',
+        done: 'Done.',
+        priceError: 'Error: {message}',
+        selectDate: 'Please select a date and time.',
+        invalidDate: 'Invalid date format.',
+        scheduleMinimum: 'Scheduled time must be at least 10 minutes in the future.',
+        scheduleMaximum: 'Scheduled time must be no more than 30 days in the future.',
+        scheduleJobRequired: 'Open a completed car job first.',
+        scheduling: 'Scheduling...',
+        schedulingPost: 'Scheduling Facebook post...',
+        scheduleSuccess: 'Post scheduled successfully for {time}',
+        scheduleError: 'Schedule error: {message}'
+      },
+      bg: {
+        pageTitle: 'StreamLine Auto - Генератор за Encar',
+        bannerAlt: 'Банер за внос на автомобили на StreamLine Auto',
+        themeGroupLabel: 'Цветова тема',
+        lightTheme: 'Светла тема',
+        darkTheme: 'Тъмна тема',
+        autoTheme: 'Автоматична тема',
+        autoThemeTitle: 'Автоматично според местния час (светло от 07:00 до 19:00)',
+        languageGroupLabel: 'Език на интерфейса',
+        bulgarianLanguage: 'Български',
+        englishLanguage: 'Английски',
+        themeSessionOnly: 'Темата ще се използва само до затваряне на страницата.',
+        languageSessionOnly: 'Езикът ще се използва само до затваряне на страницата.',
+        urlCardTitle: '🔗 Линк към обявата',
+        urlCardNote: 'Постави тук линк от Encar, VinTrade или StreamLine Auto BG.',
+        urlInputLabel: 'Линк към обявата',
+        urlPlaceholder: 'Постави линк към обява...',
+        clear: 'Изчисти',
+        paste: 'Постави',
+        addCar: 'Добави кола',
+        setUrl: 'Задай линк',
+        modePost: 'Facebook публикация',
+        modeReport: 'Справка за колата',
+        modeInsurance: 'Застрахователна история',
+        modePrice: 'Цена на колата',
+        modeDownload: 'Изтегли снимки',
+        postTitle: '🚗 Генератор на Facebook публикации',
+        postNote: 'Добави до 7 коли чрез URL полето по-горе. Обработката на всеки линк започва веднага.',
+        results: 'Резултати',
+        backToJobs: '← Към списъка с коли',
+        prices: 'Цени',
+        facebookPost: 'Текст на Facebook публикацията',
+        removeViber: 'Премахни Viber поканата',
+        addViber: 'Добави Viber поканата',
+        publish: '🚀 Публикувай във Facebook',
+        schedulePost: '📅 Насрочи публикацията',
+        photos: 'Снимки',
+        selectedPhotos: 'Избрани снимки: {selected} / {total}',
+        jokeTitle: '😄 Идея за автомобилна шега',
+        copyJoke: 'Копирай шегата',
+        reportTitle: '📋 Справка за колата',
+        reportNote: 'Използва същия линк към колата, въведен по-горе. Натисни „Отвори справка за колата“.',
+        openReport: 'Отвори справка за колата',
+        insuranceTitle: '🛡️ Застрахователна история',
+        insuranceNote: 'Използва същия линк към колата, въведен по-горе. Натисни „Отвори застрахователна история“.',
+        openInsurance: 'Отвори застрахователна история',
+        priceTitle: '💰 Цена на колата',
+        priceNote: 'Използва същия линк към колата, въведен по-горе. Натисни „Изчисли цената“.',
+        getPrice: 'Изчисли цената',
+        priceSummary: 'Обобщение на цената',
+        downloadTitle: '📥 Изтегляне на снимки',
+        downloadNote: 'Изтегли ZIP архива със снимките от последната Facebook публикация.',
+        downloadZip: 'Изтегли ZIP със снимките',
+        footer: 'Вътрешен инструмент на StreamLine Auto',
+        scheduleTitle: 'Насрочи Facebook публикация',
+        scheduleFor: 'Насрочи за (местна дата и час)',
+        cancel: 'Отказ',
+        schedule: 'Насрочи',
+        clipboardEmpty: 'Буферът за обмен е празен.',
+        clipboardError: 'Неуспешно поставяне. Разреши достъп до буфера или използвай Ctrl+V.',
+        urlRequired: 'Моля, въведи линк от Encar, VinTrade или StreamLine Auto BG.',
+        maxCars: 'Можеш да обработваш до {limit} активни коли.',
+        errorPrefix: 'Грешка: ',
+        donePhotosDownloaded: 'Готово. Изтеглени снимки: {count}',
+        photosDownloaded: 'Изтеглени снимки: {count}',
+        generationError: 'Бележка при генериране на описанието: {message}',
+        jobError: 'Грешка при обработката: {message}',
+        jokeError: 'Бележка при генериране на шегата: {message}',
+        loadingEncar: 'Зареждане на данни от Encar...',
+        processingVehicle: 'Обработка на данните за автомобила...',
+        calculatingPrice: 'Изчисляване на крайната цена...',
+        generatingDescription: 'Генериране на описание за Facebook...',
+        preparingImages: 'Подготовка на снимките...',
+        queued: 'На опашка',
+        processing: 'Обработва се...',
+        ready: 'Готово',
+        failed: 'Неуспешно',
+        open: 'Отвори',
+        remove: 'Премахни',
+        vehicleQueued: 'Кола {number} — на опашка',
+        vehicleProcessing: 'Кола {number} — обработва се',
+        vehicleReady: 'Кола {number} — готова',
+        vehicleFailed: 'Кола {number} — неуспешна',
+        jokeCopied: 'Шегата е копирана.',
+        copyFailed: 'Шегата не можа да бъде копирана.',
+        completedJobRequired: 'Първо отвори резултата на готова кола.',
+        publishing: 'Публикуване...',
+        uploadingPhotos: 'Качване на избраните снимки...',
+        creatingPost: 'Създаване на Facebook публикация...',
+        published: 'Публикуването е успешно',
+        openFacebookPost: 'Отвори Facebook публикацията',
+        publishError: 'Грешка при публикуване: {message}',
+        imagesJobRequired: 'Първо отвори готова кола, за да подготвиш снимките.',
+        urlMissing: 'Моля, първо постави линк от Encar.',
+        urlSet: 'Линкът е зададен. Избери желаната функция.',
+        reportUrlMissing: 'Моля, първо постави Encar линк за справка за колата.',
+        openingReport: 'Отваряне на справката за колата...',
+        carIdReport: 'ID на колата: {carid} | {url}',
+        reportError: 'Грешка: {message}',
+        insuranceUrlMissing: 'Моля, първо постави Encar линк за застрахователната история.',
+        openingInsurance: 'Отваряне на застрахователната история...',
+        carIdInsurance: 'ID на колата: {carid} | {url}',
+        insuranceError: 'Грешка: {message}',
+        priceUrlMissing: 'Моля, първо постави Encar линк за проверка на цената.',
+        loadingPrice: 'Зареждане на обобщението на цената...',
+        done: 'Готово.',
+        priceError: 'Грешка: {message}',
+        selectDate: 'Моля, избери дата и час.',
+        invalidDate: 'Невалиден формат на датата.',
+        scheduleMinimum: 'Публикацията трябва да бъде насрочена поне 10 минути предварително.',
+        scheduleMaximum: 'Публикацията може да бъде насрочена най-много 30 дни напред.',
+        scheduleJobRequired: 'Първо отвори резултата на готова кола.',
+        scheduling: 'Насрочване...',
+        schedulingPost: 'Насрочване на Facebook публикацията...',
+        scheduleSuccess: 'Публикацията е насрочена за {time}',
+        scheduleError: 'Грешка при насрочване: {message}'
+      }
+    };
+
+    function t(key, values) {
+      const template = UI_TRANSLATIONS[currentLanguage][key];
+      if (typeof template !== 'string') {
+        throw new Error(`Missing ${currentLanguage} translation for "${key}".`);
+      }
+      const replacements = values || {};
+      return template.replace(/\{(\w+)\}/g, (match, name) => {
+        if (!Object.prototype.hasOwnProperty.call(replacements, name)) {
+          throw new Error(`Missing "${name}" value for translation "${key}".`);
+        }
+        return String(replacements[name]);
+      });
+    }
     
     // Batch generation state
     let currentJobId = null;
@@ -1082,7 +1311,7 @@
         status.textContent = '';
       } catch (error) {
         console.warn('Could not save the theme preference:', error);
-        status.textContent = 'Темата ще се използва само до затваряне на страницата.';
+        status.textContent = t('themeSessionOnly');
       }
     }
 
@@ -1097,7 +1326,7 @@
         }
       } catch (error) {
         console.warn('Could not read the saved theme preference:', error);
-        status.textContent = 'Темата ще се използва само до затваряне на страницата.';
+        status.textContent = t('themeSessionOnly');
       }
 
       applyThemePreference(preference);
@@ -1110,7 +1339,76 @@
       }, 60000);
     }
 
-    initializeThemePreference();
+    function applyLanguage(language) {
+      if (language !== 'bg' && language !== 'en') {
+        throw new Error(`Unsupported interface language: ${language}`);
+      }
+
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.title = t('pageTitle');
+
+      document.querySelectorAll('[data-i18n]').forEach((element) => {
+        element.textContent = t(element.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+        element.setAttribute('placeholder', t(element.dataset.i18nPlaceholder));
+      });
+      document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+        element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach((element) => {
+        element.setAttribute('title', t(element.dataset.i18nTitle));
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+        element.setAttribute('alt', t(element.dataset.i18nAlt));
+      });
+      document.querySelectorAll('[data-language-preference]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.languagePreference === language));
+      });
+
+      updateViberInvitationToggle(getActiveJob()
+        ? getActiveJob().includeViberInvitation !== false
+        : directIncludeViberInvitation);
+      setMode(activeMode);
+      updateCounter(
+        document.querySelectorAll('.image-item:not(.unselected)').length,
+        document.querySelectorAll('.image-item').length,
+      );
+      if (document.getElementById('batchJobsContainer').style.display !== 'none') renderJobCards();
+    }
+
+    function setLanguagePreference(language) {
+      applyLanguage(language);
+      const status = document.getElementById('languageStatus');
+      try {
+        localStorage.setItem(LANGUAGE_PREFERENCE_STORAGE_KEY, language);
+        status.textContent = '';
+      } catch (error) {
+        console.warn('Could not save the language preference:', error);
+        status.textContent = t('languageSessionOnly');
+      }
+    }
+
+    function initializeLanguagePreference() {
+      const status = document.getElementById('languageStatus');
+      let language = 'en';
+      let storageReadFailed = false;
+
+      try {
+        const savedLanguage = localStorage.getItem(LANGUAGE_PREFERENCE_STORAGE_KEY);
+        if (savedLanguage === 'bg' || savedLanguage === 'en') language = savedLanguage;
+      } catch (error) {
+        console.warn('Could not read the saved language preference:', error);
+        storageReadFailed = true;
+      }
+
+      applyLanguage(language);
+      if (storageReadFailed) status.textContent = t('languageSessionOnly');
+      document.querySelectorAll('[data-language-preference]').forEach((button) => {
+        button.addEventListener('click', () => setLanguagePreference(button.dataset.languagePreference));
+      });
+    }
 
     function getActiveJob() {
       if (!currentJobId) return null;
@@ -1145,7 +1443,7 @@
         }
         const clipboardText = await navigator.clipboard.readText();
         if (!clipboardText.trim()) {
-          status.textContent = 'Буферът за обмен е празен.';
+          status.textContent = t('clipboardEmpty');
           return;
         }
         input.value = clipboardText.trim();
@@ -1153,13 +1451,13 @@
         status.textContent = '';
       } catch (error) {
         console.warn('Could not paste the clipboard contents:', error);
-        status.textContent = 'Неуспешно поставяне. Разреши достъп до буфера или използвай Ctrl+V.';
+        status.textContent = t('clipboardError');
       }
     }
 
     function updateViberInvitationToggle(includeInvitation) {
       const button = document.getElementById('viberInviteToggle');
-      button.textContent = includeInvitation ? 'Премахни Viber поканата' : 'Добави Viber поканата';
+      button.textContent = includeInvitation ? t('removeViber') : t('addViber');
       button.setAttribute('aria-pressed', String(includeInvitation));
     }
 
@@ -1202,7 +1500,7 @@
       }
 
       if (!url) {
-        alert("Please paste an Encar, VinTrade, or StreamLine Auto BG link first.");
+        alert(t('urlRequired'));
         return;
       }
 
@@ -1244,8 +1542,8 @@
         if (genBtn) { genBtn.disabled = false; genBtn.style.opacity = ''; }
 
         status.textContent = data.generation_error
-          ? `${data.generation_error} Photos downloaded: ${data.images_count}`
-          : `Done. Photos downloaded: ${data.images_count}`;
+          ? `${t('generationError', { message: data.generation_error })} ${t('photosDownloaded', { count: data.images_count })}`
+          : t('donePhotosDownloaded', { count: data.images_count });
         result.classList.remove("hidden");
         // load image gallery from the photos endpoint
         try {
@@ -1260,7 +1558,7 @@
       } catch (error) {
         stopLoadingCycle();
         if (genBtn) { genBtn.disabled = false; genBtn.style.opacity = ''; }
-        status.textContent = "Error: " + error.message;
+        status.textContent = t('errorPrefix') + error.message;
       }
     }
 
@@ -1269,11 +1567,11 @@
       const status = document.getElementById('status');
       if (!status) return;
       const messages = [
-        'Loading data from Encar...',
-        'Processing vehicle information...',
-        'Calculating final price...',
-        'Generating Facebook description...',
-        'Preparing images...'
+        t('loadingEncar'),
+        t('processingVehicle'),
+        t('calculatingPrice'),
+        t('generatingDescription'),
+        t('preparingImages')
       ];
       let idx = 0;
 
@@ -1309,12 +1607,12 @@
 
       const url = input.value.trim();
       if (!url) {
-        statusEl.textContent = 'Please enter an Encar, VinTrade, or StreamLine Auto BG URL.';
+        statusEl.textContent = t('urlRequired');
         return;
       }
 
       if (Object.keys(currentBatchJobs).length >= MAX_ACTIVE_JOBS) {
-        statusEl.textContent = `You can have up to ${MAX_ACTIVE_JOBS} active cars.`;
+        statusEl.textContent = t('maxCars', { limit: MAX_ACTIVE_JOBS });
         return;
       }
 
@@ -1357,7 +1655,7 @@
         renderJobCards();
         await pollBatchStatus();
       } catch (error) {
-        statusEl.textContent = 'Error: ' + error.message;
+        statusEl.textContent = t('errorPrefix') + error.message;
       } finally {
         btn.disabled = false;
         btn.style.opacity = '';
@@ -1441,10 +1739,10 @@
         statusEl.className = 'job-card-status ' + job.status;
 
         let statusText = '';
-        if (job.status === 'queued') statusText = 'Queued';
-        else if (job.status === 'processing') statusText = 'Processing...';
-        else if (job.status === 'completed') statusText = 'Ready';
-        else if (job.status === 'failed') statusText = 'Failed';
+        if (job.status === 'queued') statusText = t('queued');
+        else if (job.status === 'processing') statusText = t('processing');
+        else if (job.status === 'completed') statusText = t('ready');
+        else if (job.status === 'failed') statusText = t('failed');
 
         statusEl.textContent = statusText;
 
@@ -1461,14 +1759,14 @@
         if (job.result && job.result.generation_error) {
           const errorEl = document.createElement('div');
           errorEl.className = 'job-card-error';
-          errorEl.textContent = job.result.generation_error;
+          errorEl.textContent = t('generationError', { message: job.result.generation_error });
           info.appendChild(errorEl);
         }
 
         if (job.error) {
           const errorEl = document.createElement('div');
           errorEl.className = 'job-card-error';
-          errorEl.textContent = job.error;
+          errorEl.textContent = t('jobError', { message: job.error });
           info.appendChild(errorEl);
         }
 
@@ -1483,14 +1781,14 @@
         if (job.status === 'completed') {
           const btn = document.createElement('button');
           btn.className = 'job-card-button';
-          btn.textContent = 'Open';
+          btn.textContent = t('open');
           btn.onclick = () => openJob(job.job_id);
           actions.appendChild(btn);
         }
 
         const removeBtn = document.createElement('button');
         removeBtn.className = 'job-card-button';
-        removeBtn.textContent = 'Remove';
+        removeBtn.textContent = t('remove');
         removeBtn.style.background = 'var(--secondary-bg)';
         removeBtn.style.color = 'var(--text)';
         removeBtn.onclick = () => removeJob(job.job_id);
@@ -1516,10 +1814,10 @@
       const verifiedTitle = [result.vehicle_title, result.title, structured.title, job.vehicle_title]
         .find(value => typeof value === 'string' && value.trim());
       if (verifiedTitle) return verifiedTitle.trim();
-      if (job.status === 'queued') return `Vehicle ${vehicleNum} — Queued`;
-      if (job.status === 'processing') return `Vehicle ${vehicleNum} — Processing`;
-      if (job.status === 'failed') return `Vehicle ${vehicleNum} — Failed`;
-      return `Vehicle ${vehicleNum} — Ready`;
+      if (job.status === 'queued') return t('vehicleQueued', { number: vehicleNum });
+      if (job.status === 'processing') return t('vehicleProcessing', { number: vehicleNum });
+      if (job.status === 'failed') return t('vehicleFailed', { number: vehicleNum });
+      return t('vehicleReady', { number: vehicleNum });
     }
 
     function forgetJobLocally(jobId) {
@@ -1579,7 +1877,7 @@
       const joke = typeof result.car_joke === 'string' ? result.car_joke.trim() : '';
 
       jokeText.textContent = joke;
-      status.textContent = result.joke_error || '';
+      status.textContent = result.joke_error ? t('jokeError', { message: result.joke_error }) : '';
       copyButton.disabled = !joke;
       card.classList.toggle('hidden', !joke && !result.joke_error);
     }
@@ -1591,9 +1889,9 @@
 
       try {
         await navigator.clipboard.writeText(joke);
-        status.textContent = 'Шегата е копирана.';
+        status.textContent = t('jokeCopied');
       } catch (error) {
-        status.textContent = 'Копирането не беше успешно.';
+        status.textContent = t('copyFailed');
         console.warn('Failed to copy car joke:', error);
       }
     }
@@ -1615,7 +1913,9 @@
       );
       updateViberInvitationToggle(job.includeViberInvitation);
       facebookPost.oninput = saveCurrentJobDraft;
-      document.getElementById('publishStatus').textContent = result.generation_error || '';
+      document.getElementById('publishStatus').textContent = result.generation_error
+        ? t('generationError', { message: result.generation_error })
+        : '';
       renderCarJoke(result);
 
       const photosUrl = window.location.origin + (result.photos_url || '');
@@ -1919,7 +2219,7 @@
     function updateCounter(selectedCount, total) {
       const counter = document.getElementById('imageCounter');
       if (!counter) return;
-      counter.textContent = `Selected photos: ${selectedCount} / ${total}`;
+      counter.textContent = t('selectedPhotos', { selected: selectedCount, total });
     }
 
     // copyPost removed (button removed from UI)
@@ -1933,7 +2233,7 @@
 
       const activeJob = getActiveJob();
       if (!activeJob || !activeJob.result) {
-        status.textContent = 'Open a completed car job first.';
+        status.textContent = t('completedJobRequired');
         return;
       }
 
@@ -1942,9 +2242,9 @@
       const origHtml = btn.innerHTML;
       btn.disabled = true;
       btn.style.opacity = '0.6';
-      btn.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> Publishing...';
+      btn.innerHTML = `<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> ${t('publishing')}`;
 
-      const publishMessages = ['Uploading selected photos...', 'Creating Facebook post...'];
+      const publishMessages = [t('uploadingPhotos'), t('creatingPost')];
       let pubIdx = 0;
       status.textContent = publishMessages[pubIdx];
       if (window.__publishLoadingInterval) clearInterval(window.__publishLoadingInterval);
@@ -1981,16 +2281,22 @@
 
         // show success and link
         if (data.post_url) {
-          status.innerHTML = 'Published successfully. <a href="' + data.post_url + '" target="_blank" rel="noopener noreferrer">Open Facebook Post</a>';
+          status.textContent = `${t('published')}. `;
+          const link = document.createElement('a');
+          link.href = data.post_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = t('openFacebookPost');
+          status.appendChild(link);
         } else {
-          status.textContent = 'Published successfully';
+          status.textContent = t('published');
         }
       } catch (e) {
         if (window.__publishLoadingInterval) { clearInterval(window.__publishLoadingInterval); window.__publishLoadingInterval = null; }
         btn.innerHTML = origHtml;
         btn.disabled = false;
         btn.style.opacity = '';
-        status.textContent = 'Publish error: ' + (e.message || e);
+        status.textContent = t('publishError', { message: e.message || e });
       } finally {
         // ensure interval cleared
         if (window.__publishLoadingInterval) { clearInterval(window.__publishLoadingInterval); window.__publishLoadingInterval = null; }
@@ -2020,7 +2326,7 @@
       }
 
       if (!job_id) {
-        status.textContent = 'Open a completed car job first to prepare the images.';
+        status.textContent = t('imagesJobRequired');
         return;
       }
 
@@ -2036,12 +2342,12 @@
       const url = urlInput.value.trim();
 
       if (!url) {
-        status.textContent = "Please paste an Encar link first.";
+        status.textContent = t('urlMissing');
         return;
       }
 
       sharedUrl = url;
-      status.textContent = "URL set. Use the desired mode.";
+      status.textContent = t('urlSet');
     }
 
     function handleUrlAction() {
@@ -2061,13 +2367,13 @@
       }
 
       if (!url) {
-        alert("Please paste an Encar link for Car Report first.");
+        alert(t('reportUrlMissing'));
         return;
       }
 
       sharedUrl = url;
       document.getElementById("sharedUrlInput").value = url;
-      status.textContent = "Opening Car Report...";
+      status.textContent = t('openingReport');
 
       try {
         const response = await fetch("/report-url", {
@@ -2085,9 +2391,9 @@
         }
 
         window.open(data.report_url, "_blank");
-        status.textContent = `Car ID: ${data.carid} | ${data.report_url}`;
+        status.textContent = t('carIdReport', { carid: data.carid, url: data.report_url });
       } catch (error) {
-        status.textContent = "Error: " + error.message;
+        status.textContent = t('reportError', { message: error.message });
       }
     }
 
@@ -2100,13 +2406,13 @@
       }
 
       if (!url) {
-        alert("Please paste an Encar link for Insurance History first.");
+        alert(t('insuranceUrlMissing'));
         return;
       }
 
       sharedUrl = url;
       document.getElementById("sharedUrlInput").value = url;
-      status.textContent = "Opening Insurance History...";
+      status.textContent = t('openingInsurance');
 
       try {
         const response = await fetch("/insurance-url", {
@@ -2124,9 +2430,9 @@
         }
 
         window.open(data.report_url, "_blank");
-        status.textContent = `Car ID: ${data.carid} | ${data.report_url}`;
+        status.textContent = t('carIdInsurance', { carid: data.carid, url: data.report_url });
       } catch (error) {
-        status.textContent = "Error: " + error.message;
+        status.textContent = t('insuranceError', { message: error.message });
       }
     }
 
@@ -2141,13 +2447,13 @@
       }
 
       if (!url) {
-        alert("Please paste an Encar link for Car Price first.");
+        alert(t('priceUrlMissing'));
         return;
       }
 
       sharedUrl = url;
       priceResult.classList.add("hidden");
-      status.textContent = "Loading price summary...";
+      status.textContent = t('loadingPrice');
 
       try {
         const response = await fetch("/price-summary", {
@@ -2166,16 +2472,16 @@
 
         priceSummaryResult.textContent = data.price_summary;
         priceResult.classList.remove("hidden");
-        status.textContent = "Done.";
+        status.textContent = t('done');
       } catch (error) {
-        status.textContent = "Error: " + error.message;
+        status.textContent = t('priceError', { message: error.message });
       }
     }
 
     function setMode(mode) {
       activeMode = mode;
       const urlActionBtn = document.getElementById('urlActionBtn');
-      if (urlActionBtn) urlActionBtn.textContent = mode === 'post' ? 'Add Car' : 'Set URL';
+      if (urlActionBtn) urlActionBtn.textContent = mode === 'post' ? t('addCar') : t('setUrl');
 
       const postCard = document.getElementById('postCard');
       const reportCard = document.getElementById('reportCard');
@@ -2237,13 +2543,13 @@
     function validateScheduledTime(datetimeString) {
       // Validate: must be at least 10 minutes in future, no more than 30 days in future
       if (!datetimeString) {
-        return { valid: false, error: 'Please select a date and time.' };
+        return { valid: false, error: t('selectDate') };
       }
 
       // Parse local datetime (datetime-local does not include timezone info)
       const selectedDate = new Date(datetimeString);
       if (isNaN(selectedDate.getTime())) {
-        return { valid: false, error: 'Invalid date format.' };
+        return { valid: false, error: t('invalidDate') };
       }
 
       const now = new Date();
@@ -2251,11 +2557,11 @@
       const thirtyDaysFromNow = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
 
       if (selectedDate < tenMinutesFromNow) {
-        return { valid: false, error: 'Scheduled time must be at least 10 minutes in the future.' };
+        return { valid: false, error: t('scheduleMinimum') };
       }
 
       if (selectedDate > thirtyDaysFromNow) {
-        return { valid: false, error: 'Scheduled time must be no more than 30 days in the future.' };
+        return { valid: false, error: t('scheduleMaximum') };
       }
 
       return { valid: true };
@@ -2272,7 +2578,7 @@
 
       const activeJob = getActiveJob();
       if (!activeJob || !activeJob.result) {
-        status.textContent = 'Open a completed car job first.';
+        status.textContent = t('scheduleJobRequired');
         return;
       }
 
@@ -2294,14 +2600,14 @@
       confirmBtn.style.opacity = '0.6';
 
       status.textContent = '';
-      status.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> Scheduling...';
+      status.innerHTML = `<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> ${t('scheduling')}`;
 
-      const schedulingMessages = ['Uploading selected photos...', 'Scheduling Facebook post...'];
+      const schedulingMessages = [t('uploadingPhotos'), t('schedulingPost')];
       let schedIdx = 0;
       if (window.__scheduleLoadingInterval) clearInterval(window.__scheduleLoadingInterval);
       window.__scheduleLoadingInterval = setInterval(() => {
         schedIdx = (schedIdx + 1) % schedulingMessages.length;
-        status.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> ' + schedulingMessages[schedIdx];
+        status.innerHTML = `<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> ${schedulingMessages[schedIdx]}`;
       }, 1200);
 
       try {
@@ -2330,22 +2636,25 @@
         confirmBtn.style.opacity = '';
 
         // Show success message with formatted local time
-        const formattedTime = selectedDate.toLocaleString('en-US', {
+        const formattedTime = selectedDate.toLocaleString(currentLanguage === 'bg' ? 'bg-BG' : 'en-US', {
           year: 'numeric',
           month: 'short',
           day: 'numeric',
           hour: '2-digit',
           minute: '2-digit',
-          hour12: true
+          hour12: currentLanguage === 'en'
         });
-        status.textContent = `Post scheduled successfully for ${formattedTime}`;
+        status.textContent = t('scheduleSuccess', { time: formattedTime });
       } catch (e) {
         if (window.__scheduleLoadingInterval) { clearInterval(window.__scheduleLoadingInterval); window.__scheduleLoadingInterval = null; }
         confirmBtn.disabled = false;
         confirmBtn.style.opacity = '';
-        status.textContent = 'Schedule error: ' + (e.message || e);
+        status.textContent = t('scheduleError', { message: e.message || e });
       }
     }
+
+    initializeLanguagePreference();
+    initializeThemePreference();
 
     // Close modal when clicking outside
     document.addEventListener('DOMContentLoaded', function() {
