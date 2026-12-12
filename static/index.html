@@ -13,14 +13,53 @@
     :root {
       color-scheme: dark;
       font-family: Inter, Arial, sans-serif;
-      background: #111111;
-      color: #ffffff;
+      background: var(--bg);
+      color: var(--text);
       --bg: #111111;
       --card: #1b1b1b;
+      --surface: #141414;
+      --surface-raised: #1f1f1f;
+      --surface-hover: #272727;
+      --input-start: #232323;
+      --input-end: #1f1f1f;
+      --text: #ffffff;
       --accent: #d61c1c;
       --text-secondary: #bdbdbd;
       --border: rgba(255, 255, 255, 0.08);
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --secondary-bg: rgba(255, 255, 255, 0.04);
+      --control-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.04);
+      --code-bg: #101010;
+      --code-text: #f7f7f7;
+      --badge-text: #ffdede;
+      --status-error: #ff6b6b;
+      --status-success: #4caf50;
       --shadow: 0 30px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f5f7;
+      --card: #ffffff;
+      --surface: #eef1f4;
+      --surface-raised: #f8f9fa;
+      --surface-hover: #e7ebef;
+      --input-start: #ffffff;
+      --input-end: #f8f9fa;
+      --text: #20252b;
+      --text-secondary: #5c6670;
+      --border: rgba(32, 37, 43, 0.1);
+      --border-soft: rgba(32, 37, 43, 0.12);
+      --border-strong: rgba(32, 37, 43, 0.18);
+      --secondary-bg: rgba(32, 37, 43, 0.04);
+      --control-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+      --code-bg: #f2f4f6;
+      --code-text: #26313b;
+      --badge-text: #8c1d1d;
+      --status-error: #b42318;
+      --status-success: #237a3b;
+      --shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
     }
 
     * {
@@ -31,7 +70,7 @@
       margin: 0;
       min-height: 100vh;
       background: var(--bg);
-      color: #ffffff;
+      color: var(--text);
     }
 
     img {
@@ -52,6 +91,49 @@
       gap: 18px;
       text-align: center;
       margin-bottom: 30px;
+    }
+
+    .theme-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .theme-status {
+      margin-left: 6px;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    .theme-button {
+      width: auto;
+      min-width: 42px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: var(--text);
+      background: transparent;
+      box-shadow: none;
+      font-size: 0.95rem;
+    }
+
+    .theme-button:hover {
+      transform: none;
+      opacity: 1;
+      background: var(--surface-hover);
+      box-shadow: none;
+    }
+
+    .theme-button[aria-pressed="true"] {
+      color: #ffffff;
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .logo {
@@ -110,7 +192,7 @@
       padding: 0.65rem 1rem;
       border-radius: 999px;
       background: rgba(214, 28, 28, 0.14);
-      color: #ffdede;
+      color: var(--badge-text);
       font-size: 0.9rem;
       font-weight: 700;
       border: 1px solid rgba(214, 28, 28, 0.3);
@@ -190,37 +272,56 @@
       font-weight: 600;
     }
 
+    .url-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .url-input-row input {
+      flex: 1 1 250px;
+      width: auto;
+      min-width: 0;
+    }
+
+    .url-input-row button {
+      flex: 0 0 auto;
+      width: auto;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
     input,
     textarea,
     .action-link {
       width: 100%;
       border-radius: 18px;
-      background: linear-gradient(180deg, #232323 0%, #1f1f1f 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      background: linear-gradient(180deg, var(--input-start) 0%, var(--input-end) 100%);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       padding: 16px 18px;
       font-size: 1rem;
       outline: none;
       transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.04);
+      box-shadow: var(--control-shadow);
     }
 
     input:hover,
     textarea:hover {
-      border-color: rgba(255, 255, 255, 0.24);
-      background: #272727;
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
     }
 
     input::placeholder,
     textarea::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+      color: var(--text-secondary);
     }
 
     input:focus,
     textarea:focus {
       border-color: rgba(214, 28, 28, 0.75);
-      background: #2b2b2b;
-      box-shadow: 0 0 0 1px rgba(214, 28, 28, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.05);
+      background: var(--surface-hover);
+      box-shadow: 0 0 0 1px rgba(214, 28, 28, 0.2), var(--control-shadow);
       transform: translateY(-1px);
     }
 
@@ -246,9 +347,9 @@
     }
 
     .secondary-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--secondary-bg);
       border: 1px solid rgba(214, 28, 28, 0.65);
-      color: #ffffff;
+      color: var(--text);
     }
 
     .status-text {
@@ -267,8 +368,8 @@
 
     .result-card {
       margin-top: 24px;
-      background: #141414;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 22px;
     }
@@ -276,19 +377,19 @@
     textarea {
       min-height: 300px;
       resize: vertical;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: #111111;
-      color: #ffffff;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
       margin-top: 12px;
     }
 
     pre {
       margin: 0;
-      background: #111111;
-      color: #ffffff;
+      background: var(--bg);
+      color: var(--text);
       padding: 16px;
       border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
       white-space: pre-wrap;
       line-height: 1.7;
       overflow-x: auto;
@@ -307,10 +408,10 @@
     }
 
     .mode-button {
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border-soft);
       border-radius: 999px;
-      background: #141414;
-      color: #ffffff;
+      background: var(--surface);
+      color: var(--text);
       padding: 12px 24px;
       font-size: 0.95rem;
       font-weight: 700;
@@ -336,15 +437,15 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      background: #222;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface-raised);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .code-block {
-      background: #101010;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f7f7f7;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--code-text);
       border-radius: 16px;
       padding: 16px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -361,9 +462,9 @@
     }
 
     .card-collapsible details {
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
       border-radius: 24px;
-      background: #141414;
+      background: var(--surface);
       padding: 18px 0 0;
     }
 
@@ -374,7 +475,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #ffffff;
+      color: var(--text);
       font-size: 1rem;
       font-weight: 700;
     }
@@ -441,7 +542,7 @@
     }
 
     .image-item.drag-over {
-      outline: 2px dashed rgba(255,255,255,0.12);
+      outline: 2px dashed var(--border-soft);
     }
 
     .image-item.pointer-dragging {
@@ -478,9 +579,9 @@
       display: grid;
       gap: 8px;
       border-radius: 18px;
-      background: #111111;
+      background: var(--bg);
       padding: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
     }
 
     .step-title {
@@ -571,6 +672,21 @@
         padding: 18px 20px;
       }
 
+      .url-input-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .url-input-row input {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .url-input-row button {
+        width: 100%;
+        padding: 12px 8px;
+      }
+
       .subtitle {
         font-size: 0.98rem;
       }
@@ -623,7 +739,7 @@
       font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 20px;
-      color: #ffffff;
+      color: var(--text);
     }
 
     .modal-field {
@@ -641,9 +757,9 @@
     .modal-input {
       width: 100%;
       border-radius: 12px;
-      background: #1f1f1f;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      background: var(--surface-raised);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
       padding: 12px 14px;
       font-size: 0.95rem;
       outline: none;
@@ -652,11 +768,11 @@
 
     .modal-input:focus {
       border-color: rgba(214, 28, 28, 0.75);
-      background: #252525;
+      background: var(--surface-hover);
     }
 
     .modal-error {
-      color: #ff6b6b;
+      color: var(--status-error);
       font-size: 0.9rem;
       margin-top: -16px;
       margin-bottom: 16px;
@@ -676,8 +792,8 @@
     }
 
     .modal-buttons .secondary-btn {
-      background: #1f1f1f;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-soft);
     }
 
     /* Batch generation job cards */
@@ -688,8 +804,8 @@
     }
 
     .job-card {
-      background: #141414;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       display: flex;
@@ -721,11 +837,11 @@
     .job-card-status {
       font-size: 0.95rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text);
     }
 
     .job-card-status.queued {
-      color: #bdbdbd;
+      color: var(--text-secondary);
     }
 
     .job-card-status.processing {
@@ -733,15 +849,15 @@
     }
 
     .job-card-status.completed {
-      color: #4caf50;
+      color: var(--status-success);
     }
 
     .job-card-status.failed {
-      color: #ff6b6b;
+      color: var(--status-error);
     }
 
     .job-card-error {
-      color: #ff6b6b;
+      color: var(--status-error);
       font-size: 0.8rem;
       margin-top: 4px;
     }
@@ -764,15 +880,25 @@
       <p class="eyebrow">StreamLine Auto</p>
       <h1>Encar Assistant</h1>
       <p class="subtitle">Internal automation tool for StreamLine Auto.</p>
+      <div class="theme-control" role="group" aria-label="Цветова тема">
+        <button id="themeLightBtn" class="theme-button" type="button" data-theme-preference="light" aria-label="Светла тема" title="Светла тема" aria-pressed="false">☀️</button>
+        <button id="themeDarkBtn" class="theme-button" type="button" data-theme-preference="dark" aria-label="Тъмна тема" title="Тъмна тема" aria-pressed="false">🌙</button>
+        <button id="themeAutoBtn" class="theme-button" type="button" data-theme-preference="auto" aria-label="Автоматична тема" title="Автоматично според часа (07:00–19:00 е светло)" aria-pressed="true">Auto</button>
+        <span id="themeStatus" class="theme-status" aria-live="polite"></span>
+      </div>
     </header>
 
     <section class="card" id="urlCard">
-      <div class="card-title">🔗 Encar URL</div>
-      <p class="card-note">Paste the Encar URL once here, then use any mode without re-pasting.</p>
+      <div class="card-title">🔗 Car listing URL</div>
+      <p class="card-note">Paste an Encar, VinTrade, or StreamLine Auto BG URL once here.</p>
 
       <div class="input-group">
-        <label class="field-label" for="sharedUrlInput">Encar URL</label>
-        <input id="sharedUrlInput" placeholder="Paste Encar link here..." />
+        <label class="field-label" for="sharedUrlInput">Car listing URL</label>
+        <div class="url-input-row">
+          <input id="sharedUrlInput" placeholder="Paste a car listing link here..." />
+          <button id="clearUrlBtn" class="secondary-btn" onclick="clearSharedUrlInput()" type="button">Изчисти</button>
+          <button id="pasteUrlBtn" class="secondary-btn" onclick="pasteSharedUrlFromClipboard()" type="button">Постави</button>
+        </div>
       </div>
       <button id="urlActionBtn" onclick="handleUrlAction()">Add Car</button>
       <p id="urlStatus" class="status-text"></p>
@@ -810,7 +936,10 @@
           </div>
 
           <div style="margin-bottom: 18px;">
-            <div class="field-label">Facebook post</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <div class="field-label" style="margin:0;">Facebook post</div>
+              <button id="viberInviteToggle" onclick="toggleViberInvite()" type="button" aria-pressed="true" style="padding:8px 12px; font-size:0.85rem;">Премахни Viber поканата</button>
+            </div>
             <textarea id="facebookPost"></textarea>
           </div>
 
@@ -824,6 +953,15 @@
             <div class="field-label">Photos</div>
             <div id="imageCounter" class="status-text" style="margin-bottom:6px;">Selected photos: 0 / 0</div>
             <div id="imageGallery" class="image-gallery"></div>
+          </div>
+
+          <div id="carJokeCard" class="hidden" style="margin-top:18px; padding:16px; text-align:left; border:1px solid var(--border); border-radius:18px; background:var(--surface);">
+            <div class="field-label">😄 Идея за автомобилна шега</div>
+            <p id="carJokeText" style="margin:0 0 12px; line-height:1.6;"></p>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button id="copyCarJokeBtn" onclick="copyCarJoke()" type="button">Копирай шегата</button>
+              <span id="carJokeStatus" class="status-text" aria-live="polite"></span>
+            </div>
           </div>
         </div>
       </section>
@@ -913,10 +1051,131 @@
     let galleryRequestToken = 0;
     const MAX_ACTIVE_JOBS = 7;
     let activeMode = 'post';
+    const VIBER_INVITATION_TEXT = '📲 Присъединете се към нашата Viber група за още ексклузивни оферти:\n👉 https://shorturl.at/11MsM';
+    let directIncludeViberInvitation = true;
+    const THEME_PREFERENCE_STORAGE_KEY = 'encarExtractorThemePreference';
+    let themePreference = 'auto';
+
+    function resolveTheme(preference) {
+      if (preference !== 'auto') return preference;
+      const localHour = new Date().getHours();
+      return localHour >= 7 && localHour < 19 ? 'light' : 'dark';
+    }
+
+    function applyThemePreference(preference) {
+      themePreference = preference;
+      document.documentElement.dataset.theme = resolveTheme(preference);
+      document.querySelectorAll('[data-theme-preference]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.themePreference === preference));
+      });
+    }
+
+    function setThemePreference(preference) {
+      if (preference !== 'light' && preference !== 'dark' && preference !== 'auto') {
+        throw new Error(`Unsupported theme preference: ${preference}`);
+      }
+
+      applyThemePreference(preference);
+      const status = document.getElementById('themeStatus');
+      try {
+        localStorage.setItem(THEME_PREFERENCE_STORAGE_KEY, preference);
+        status.textContent = '';
+      } catch (error) {
+        console.warn('Could not save the theme preference:', error);
+        status.textContent = 'Темата ще се използва само до затваряне на страницата.';
+      }
+    }
+
+    function initializeThemePreference() {
+      const status = document.getElementById('themeStatus');
+      let preference = 'auto';
+
+      try {
+        const savedPreference = localStorage.getItem(THEME_PREFERENCE_STORAGE_KEY);
+        if (savedPreference === 'light' || savedPreference === 'dark' || savedPreference === 'auto') {
+          preference = savedPreference;
+        }
+      } catch (error) {
+        console.warn('Could not read the saved theme preference:', error);
+        status.textContent = 'Темата ще се използва само до затваряне на страницата.';
+      }
+
+      applyThemePreference(preference);
+      document.querySelectorAll('[data-theme-preference]').forEach((button) => {
+        button.addEventListener('click', () => setThemePreference(button.dataset.themePreference));
+      });
+
+      window.setInterval(() => {
+        if (themePreference === 'auto') applyThemePreference('auto');
+      }, 60000);
+    }
+
+    initializeThemePreference();
 
     function getActiveJob() {
       if (!currentJobId) return null;
       return currentBatchJobs[currentJobId] || null;
+    }
+
+    function applyViberInvitation(postText, includeInvitation) {
+      const postWithoutInvitation = String(postText || '')
+        .split(VIBER_INVITATION_TEXT)
+        .join('')
+        .replace(/\n{3,}/g, '\n\n')
+        .trimEnd();
+      if (!includeInvitation || !postWithoutInvitation) return postWithoutInvitation;
+      return `${postWithoutInvitation}\n${VIBER_INVITATION_TEXT}`;
+    }
+
+    function clearSharedUrlInput() {
+      const input = document.getElementById('sharedUrlInput');
+      input.value = '';
+      sharedUrl = '';
+      document.getElementById('urlStatus').textContent = '';
+      input.focus();
+    }
+
+    async function pasteSharedUrlFromClipboard() {
+      const input = document.getElementById('sharedUrlInput');
+      const status = document.getElementById('urlStatus');
+
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') {
+          throw new Error('Clipboard reading is not available in this browser context.');
+        }
+        const clipboardText = await navigator.clipboard.readText();
+        if (!clipboardText.trim()) {
+          status.textContent = 'Буферът за обмен е празен.';
+          return;
+        }
+        input.value = clipboardText.trim();
+        input.focus();
+        status.textContent = '';
+      } catch (error) {
+        console.warn('Could not paste the clipboard contents:', error);
+        status.textContent = 'Неуспешно поставяне. Разреши достъп до буфера или използвай Ctrl+V.';
+      }
+    }
+
+    function updateViberInvitationToggle(includeInvitation) {
+      const button = document.getElementById('viberInviteToggle');
+      button.textContent = includeInvitation ? 'Премахни Viber поканата' : 'Добави Viber поканата';
+      button.setAttribute('aria-pressed', String(includeInvitation));
+    }
+
+    function toggleViberInvite() {
+      const activeJob = getActiveJob();
+      const includeInvitation = activeJob
+        ? activeJob.includeViberInvitation !== false
+        : directIncludeViberInvitation;
+      const nextIncludeInvitation = !includeInvitation;
+      if (activeJob) activeJob.includeViberInvitation = nextIncludeInvitation;
+      else directIncludeViberInvitation = nextIncludeInvitation;
+
+      const facebookPost = document.getElementById('facebookPost');
+      facebookPost.value = applyViberInvitation(facebookPost.value, nextIncludeInvitation);
+      updateViberInvitationToggle(nextIncludeInvitation);
+      saveCurrentJobDraft();
     }
 
     function saveCurrentJobDraft() {
@@ -943,7 +1202,7 @@
       }
 
       if (!url) {
-        alert("Please paste an Encar or VinTrade link first.");
+        alert("Please paste an Encar, VinTrade, or StreamLine Auto BG link first.");
         return;
       }
 
@@ -972,14 +1231,21 @@
         document.getElementById("sharedUrlInput").value = url;
 
         document.getElementById("priceSummary").textContent = data.price_summary;
-        document.getElementById("facebookPost").value = data.facebook_post;
+        document.getElementById("facebookPost").value = applyViberInvitation(
+          data.facebook_post,
+          directIncludeViberInvitation,
+        );
+        updateViberInvitationToggle(directIncludeViberInvitation);
+        renderCarJoke(data);
         latestZipUrl = data.zip_url;
         latestPhotosUrl = window.location.origin + data.photos_url;
         // stop loading UI and re-enable Generate
         stopLoadingCycle();
         if (genBtn) { genBtn.disabled = false; genBtn.style.opacity = ''; }
 
-        status.textContent = `Done. Photos downloaded: ${data.images_count}`;
+        status.textContent = data.generation_error
+          ? `${data.generation_error} Photos downloaded: ${data.images_count}`
+          : `Done. Photos downloaded: ${data.images_count}`;
         result.classList.remove("hidden");
         // load image gallery from the photos endpoint
         try {
@@ -1043,7 +1309,7 @@
 
       const url = input.value.trim();
       if (!url) {
-        statusEl.textContent = 'Please enter an Encar or VinTrade URL.';
+        statusEl.textContent = 'Please enter an Encar, VinTrade, or StreamLine Auto BG URL.';
         return;
       }
 
@@ -1192,6 +1458,13 @@
         info.appendChild(urlEl);
         info.appendChild(statusEl);
 
+        if (job.result && job.result.generation_error) {
+          const errorEl = document.createElement('div');
+          errorEl.className = 'job-card-error';
+          errorEl.textContent = job.result.generation_error;
+          info.appendChild(errorEl);
+        }
+
         if (job.error) {
           const errorEl = document.createElement('div');
           errorEl.className = 'job-card-error';
@@ -1218,7 +1491,8 @@
         const removeBtn = document.createElement('button');
         removeBtn.className = 'job-card-button';
         removeBtn.textContent = 'Remove';
-        removeBtn.style.background = 'rgba(255,255,255,0.08)';
+        removeBtn.style.background = 'var(--secondary-bg)';
+        removeBtn.style.color = 'var(--text)';
         removeBtn.onclick = () => removeJob(job.job_id);
         actions.appendChild(removeBtn);
 
@@ -1256,8 +1530,11 @@
         currentJobId = null;
         document.getElementById('result').classList.add('hidden');
         document.getElementById('facebookPost').value = '';
+        directIncludeViberInvitation = true;
+        updateViberInvitationToggle(true);
         document.getElementById('priceSummary').textContent = '';
         document.getElementById('imageGallery').innerHTML = '';
+        renderCarJoke({});
         document.getElementById('publishStatus').textContent = '';
       }
       persistDismissedJobIds();
@@ -1294,6 +1571,33 @@
       }
     });
 
+    function renderCarJoke(result) {
+      const card = document.getElementById('carJokeCard');
+      const jokeText = document.getElementById('carJokeText');
+      const copyButton = document.getElementById('copyCarJokeBtn');
+      const status = document.getElementById('carJokeStatus');
+      const joke = typeof result.car_joke === 'string' ? result.car_joke.trim() : '';
+
+      jokeText.textContent = joke;
+      status.textContent = result.joke_error || '';
+      copyButton.disabled = !joke;
+      card.classList.toggle('hidden', !joke && !result.joke_error);
+    }
+
+    async function copyCarJoke() {
+      const joke = document.getElementById('carJokeText').textContent.trim();
+      const status = document.getElementById('carJokeStatus');
+      if (!joke) return;
+
+      try {
+        await navigator.clipboard.writeText(joke);
+        status.textContent = 'Шегата е копирана.';
+      } catch (error) {
+        status.textContent = 'Копирането не беше успешно.';
+        console.warn('Failed to copy car joke:', error);
+      }
+    }
+
     async function openJob(jobId) {
       const job = currentBatchJobs[jobId];
       if (!job || !job.result) return;
@@ -1304,8 +1608,15 @@
 
       document.getElementById('priceSummary').textContent = result.price_summary || '';
       const facebookPost = document.getElementById('facebookPost');
-      facebookPost.value = job.editorText || result.facebook_post || '';
+      job.includeViberInvitation = job.includeViberInvitation !== false;
+      facebookPost.value = applyViberInvitation(
+        job.editorText || result.facebook_post || '',
+        job.includeViberInvitation,
+      );
+      updateViberInvitationToggle(job.includeViberInvitation);
       facebookPost.oninput = saveCurrentJobDraft;
+      document.getElementById('publishStatus').textContent = result.generation_error || '';
+      renderCarJoke(result);
 
       const photosUrl = window.location.origin + (result.photos_url || '');
       latestPhotosUrl = photosUrl;
