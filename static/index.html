@@ -825,6 +825,15 @@
             <div id="imageCounter" class="status-text" style="margin-bottom:6px;">Selected photos: 0 / 0</div>
             <div id="imageGallery" class="image-gallery"></div>
           </div>
+
+          <div id="carJokeCard" class="hidden" style="margin-top:18px; padding:16px; text-align:left; border:1px solid var(--border); border-radius:18px; background:#202020;">
+            <div class="field-label">😄 Идея за автомобилна шега</div>
+            <p id="carJokeText" style="margin:0 0 12px; line-height:1.6;"></p>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button id="copyCarJokeBtn" onclick="copyCarJoke()" type="button">Копирай шегата</button>
+              <span id="carJokeStatus" class="status-text" aria-live="polite"></span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -973,13 +982,16 @@
 
         document.getElementById("priceSummary").textContent = data.price_summary;
         document.getElementById("facebookPost").value = data.facebook_post;
+        renderCarJoke(data);
         latestZipUrl = data.zip_url;
         latestPhotosUrl = window.location.origin + data.photos_url;
         // stop loading UI and re-enable Generate
         stopLoadingCycle();
         if (genBtn) { genBtn.disabled = false; genBtn.style.opacity = ''; }
 
-        status.textContent = `Done. Photos downloaded: ${data.images_count}`;
+        status.textContent = data.generation_error
+          ? `${data.generation_error} Photos downloaded: ${data.images_count}`
+          : `Done. Photos downloaded: ${data.images_count}`;
         result.classList.remove("hidden");
         // load image gallery from the photos endpoint
         try {
@@ -1192,6 +1204,13 @@
         info.appendChild(urlEl);
         info.appendChild(statusEl);
 
+        if (job.result && job.result.generation_error) {
+          const errorEl = document.createElement('div');
+          errorEl.className = 'job-card-error';
+          errorEl.textContent = job.result.generation_error;
+          info.appendChild(errorEl);
+        }
+
         if (job.error) {
           const errorEl = document.createElement('div');
           errorEl.className = 'job-card-error';
@@ -1258,6 +1277,7 @@
         document.getElementById('facebookPost').value = '';
         document.getElementById('priceSummary').textContent = '';
         document.getElementById('imageGallery').innerHTML = '';
+        renderCarJoke({});
         document.getElementById('publishStatus').textContent = '';
       }
       persistDismissedJobIds();
@@ -1294,6 +1314,33 @@
       }
     });
 
+    function renderCarJoke(result) {
+      const card = document.getElementById('carJokeCard');
+      const jokeText = document.getElementById('carJokeText');
+      const copyButton = document.getElementById('copyCarJokeBtn');
+      const status = document.getElementById('carJokeStatus');
+      const joke = typeof result.car_joke === 'string' ? result.car_joke.trim() : '';
+
+      jokeText.textContent = joke;
+      status.textContent = result.joke_error || '';
+      copyButton.disabled = !joke;
+      card.classList.toggle('hidden', !joke && !result.joke_error);
+    }
+
+    async function copyCarJoke() {
+      const joke = document.getElementById('carJokeText').textContent.trim();
+      const status = document.getElementById('carJokeStatus');
+      if (!joke) return;
+
+      try {
+        await navigator.clipboard.writeText(joke);
+        status.textContent = 'Шегата е копирана.';
+      } catch (error) {
+        status.textContent = 'Копирането не беше успешно.';
+        console.warn('Failed to copy car joke:', error);
+      }
+    }
+
     async function openJob(jobId) {
       const job = currentBatchJobs[jobId];
       if (!job || !job.result) return;
@@ -1306,6 +1353,8 @@
       const facebookPost = document.getElementById('facebookPost');
       facebookPost.value = job.editorText || result.facebook_post || '';
       facebookPost.oninput = saveCurrentJobDraft;
+      document.getElementById('publishStatus').textContent = result.generation_error || '';
+      renderCarJoke(result);
 
       const photosUrl = window.location.origin + (result.photos_url || '');
       latestPhotosUrl = photosUrl;

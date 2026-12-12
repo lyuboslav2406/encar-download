@@ -1,4 +1,5 @@
 import json
+import logging
 import math
 import os
 import re
@@ -289,7 +290,15 @@ JSON формат:
 
 SAVE_DIR = "encar_images"
 MAX_IMAGES = 15
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-5-mini")
+DEFAULT_OPENAI_MODEL = "gpt-6.1-terra"
+OPENAI_MODEL = (os.getenv("OPENAI_MODEL") or DEFAULT_OPENAI_MODEL).strip()
+if OPENAI_MODEL in {"gpt-5-mini", "gpt-5-mini-2025-08-07"}:
+    logging.getLogger(__name__).warning(
+        "OPENAI_MODEL=%s is retired; using replacement %s",
+        OPENAI_MODEL,
+        DEFAULT_OPENAI_MODEL,
+    )
+    OPENAI_MODEL = DEFAULT_OPENAI_MODEL
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
@@ -405,15 +414,31 @@ def generate_facebook_data_with_openai(car_context):
     mileage = format_km(car_context["mileage"])
     prompt = build_legacy_openai_prompt(car_context, final_price=final_price, mileage=mileage)
 
-    response = client.responses.create(model=OPENAI_MODEL, input=prompt)
-    raw = response.output_text.strip()
+    response = client.responses.create(
+        model=OPENAI_MODEL,
+        input=prompt,
+        text={"format": {"type": "json_object"}},
+    )
+    raw = (response.output_text or "").strip()
+    if not raw:
+        status = getattr(response, "status", "unknown")
+        incomplete_reason = getattr(getattr(response, "incomplete_details", None), "reason", None)
+        raise ValueError(
+            f"OpenAI върна празен отговор (status={status}, reason={incomplete_reason or 'unknown'})."
+        )
 
     try:
         data = json.loads(raw)
     except json.JSONDecodeError:
-        raise ValueError(f"OpenAI не върна валиден JSON:\n{raw}")
+        raise ValueError("OpenAI не върна валиден JSON.")
 
-    return apply_fallbacks_and_filters(data)
+    if not isinstance(data, dict):
+        raise ValueError("OpenAI върна JSON с неочакван формат.")
+
+    vehicle_data = apply_fallbacks_and_filters(data)
+    if not vehicle_data["title"]:
+        raise ValueError("OpenAI не върна име на автомобила.")
+    return vehicle_data
 
 
 def apply_fallbacks_and_filters(data):

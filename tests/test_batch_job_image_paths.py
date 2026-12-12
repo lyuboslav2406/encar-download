@@ -56,6 +56,7 @@ class BatchJobImagePathTests(unittest.TestCase):
                     patch.object(generator, "format_km", side_effect=lambda value: str(value)),
                     patch.object(generator, "extract_clean_car_text", return_value="vehicle"),
                     patch.object(generator, "generate_facebook_data_with_openai", return_value={}),
+                    patch.object(generator, "generate_car_joke_with_openai", return_value="joke"),
                     patch.object(generator, "build_facebook_post", return_value="Facebook post"),
                     patch.object(generator, "download_images", side_effect=fake_download_images),
                     patch.object(generator, "create_zip"),
@@ -75,6 +76,7 @@ class BatchJobImagePathTests(unittest.TestCase):
 
                     self.assertEqual(job.status, routes.JobStatus.COMPLETED)
                     self.assertEqual(result["job_id"], job_id)
+                    self.assertEqual(result["car_joke"], "joke")
                     self.assertEqual(result["photos_url"], f"/photos/{job_id}")
                     job_dir = generated_dir / job_id
                     self.assertTrue(job_dir.is_dir())

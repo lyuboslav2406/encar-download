@@ -83,9 +83,11 @@ class VinTradeParserTests(unittest.TestCase):
                 "transmission": "Автоматик",
                 "short_accent": "Електрически | Автоматик",
                 "strong_highlights": [],
+                "joke": "Това е само отделна идея.",
             },
         )
         self.assertNotRegex(post, r"━+\n━+")
+        self.assertNotIn("Това е само отделна идея.", post)
         self.assertNotRegex(post, r"(?i)viber|11MsM")
         self.assertIn("0877 56 77 52", post)
         self.assertIn("0878 588 266", post)
@@ -144,12 +146,15 @@ class VinTradeJobWorkflowTests(unittest.TestCase):
                 patch.object(generator, "format_km", side_effect=lambda value: str(value)),
                 patch.object(generator, "extract_clean_car_text", return_value="verified listing text"),
                 patch.object(generator, "generate_facebook_data_with_openai", return_value={"title": "Audi Q4 e-tron 40"}),
+                patch.object(generator, "generate_car_joke_with_openai", return_value="A car joke"),
                 patch.object(generator, "build_facebook_post", return_value="generated post"),
                 patch.object(generator, "download_images", return_value=[]),
                 patch.object(generator, "create_zip"),
             ):
                 result = generator.process_encar("https://www.encar.com/car/test", job_id="encar-title-test")
         self.assertEqual(result["vehicle_title"], "Audi Q4 e-tron 40 — 2022")
+        self.assertEqual(result["car_joke"], "A car joke")
+        self.assertNotIn("A car joke", result["facebook_post"])
 
     def test_remove_poll_add_and_seven_car_limit_recovery(self):
         def submit(urls):
@@ -258,6 +263,7 @@ class VinTradeJobWorkflowTests(unittest.TestCase):
                 stack.enter_context(patch.object(generator, "cleanup_old_jobs"))
                 stack.enter_context(patch.object(generator, "fetch_vintrade_html", return_value=HTML))
                 stack.enter_context(patch.object(generator, "download_vintrade_images", side_effect=fake_download))
+                stack.enter_context(patch.object(generator, "generate_car_joke_with_openai", return_value="A car joke"))
                 stack.enter_context(patch.object(generator, "create_zip"))
                 stack.enter_context(patch.object(routes, "GENERATED_DIR", generated))
                 result = generator.process_encar(VINTRADE_URL, job_id=job_id)
@@ -265,6 +271,7 @@ class VinTradeJobWorkflowTests(unittest.TestCase):
                 self.assertEqual(result["job_id"], job_id)
                 self.assertEqual(result["source"], "vintrade")
                 self.assertEqual(result["images_count"], 2)
+                self.assertEqual(result["car_joke"], "A car joke")
                 self.assertTrue((generated / job_id / "detail_page.html").exists())
                 self.assertEqual([p.name for p in sorted((generated / job_id).glob("*.jpg"))], ["01.jpg", "02.jpg"])
                 gallery = routes.get_photos(job_id, request)
