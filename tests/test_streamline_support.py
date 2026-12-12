@@ -1,4 +1,6 @@
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from app import generator
@@ -133,6 +135,21 @@ class StreamlineParserTests(unittest.TestCase):
         self.assertNotIn("23 834", post)
         self.assertIn("Прогнозна цена според обявата: 36 380 €", summary)
         self.assertNotIn("курс", summary.lower())
+
+    def test_streamline_job_returns_joke_separately_from_post(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with (
+                patch.object(generator, "GENERATED_DIR", Path(temp_dir)),
+                patch.object(generator, "cleanup_old_jobs"),
+                patch.object(generator, "fetch_streamline_html", return_value=HTML),
+                patch("app.streamline_parser.download_streamline_images", return_value=[]),
+                patch.object(generator, "generate_car_joke_with_openai", return_value="Само една закачка."),
+                patch.object(generator, "create_zip"),
+            ):
+                result = generator.process_streamline(STREAMLINE_URL, job_id="streamline-joke-test")
+
+        self.assertEqual(result["car_joke"], "Само една закачка.")
+        self.assertNotIn("Само една закачка.", result["facebook_post"])
 
     def test_streamline_post_omits_steering_position_fields_and_values(self):
         vehicle = parse_streamline_html(HTML, STREAMLINE_URL)
