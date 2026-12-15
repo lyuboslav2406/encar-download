@@ -317,7 +317,7 @@ STATIC_FOOTER = """━━━━━━━━━━━━━━━━━━━
 📞 Михаил: 0878 588 266
 📞 Любо: 0877 56 77 52
 📲 Присъединете се към нашата Viber група за още ексклузивни оферти:
-👉 https://shorturl.at/11MsM"""
+👉 https://shorturl.at/ecxW1"""
 
 
 def format_eur(value):
